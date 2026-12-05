@@ -1,3 +1,5 @@
+[![Static Badge](https://img.shields.io/badge/pypi-v1.0.1-blue)](https://pypi.org/project/pymousetracker/) ![Static Badge](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue) [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
+
 # PyFileObfuscatorToolkit
 
 A dark-mode Tkinter GUI utility for obfuscating Python scripts on the PyArmor free tier and reversing obfuscated builds via AST identifier restoration and static unpacking. Designed as a lightweight, terminal-launched desktop application.
@@ -59,7 +61,7 @@ pip install pyobfuscatortoolkit
 This package is designed strictly as a terminal-launched GUI application. Run the following command from any terminal:
 
 ```bash
-pyobfuscate
+pyobfuscator
 ```
 
 ### Quick Start: Obfuscating a Script
@@ -94,4 +96,4 @@ pyobfuscate
 
 ## License
 
-MIT License
+PyFileObfuscatorToolkit code is open-sourced under the [MIT](https://choosealicense.com/licenses/mit/) license.

@@ -1,5 +1,6 @@
 import ast
 import glob
+from importlib.metadata import PackageNotFoundError, version as pkg_version
 import os
 import random
 import re
@@ -31,6 +32,7 @@ class Theme:
     TEXT_MUTED = "#8a8990"
 
 
+PACKAGE_NAME = "pyobfuscatortoolkit"
 MAX_FREE_TIER_BYTES = 32 * 1024  # 32 KB PyArmor free-tier limit
 
 PAID_ONLY_FLAGS = {
@@ -44,6 +46,14 @@ PAID_ONLY_FLAGS = {
     "--outer",
     "--platform",
 }
+
+
+def get_app_version() -> str:
+    try:
+        return pkg_version(PACKAGE_NAME)
+    except PackageNotFoundError:
+        return "1.0.0"
+
 
 # ==============================================================================
 # AST TRANSFORMERS (OBFUSCATOR & DEOBFUSCATOR)
@@ -80,6 +90,7 @@ class FreeRenamer(ast.NodeTransformer):
         if isinstance(node.ctx, (ast.Store, ast.Load)) and node.id in self.mapping:
             node.id = self.mapping[node.id]
         return node
+
 
 def rename_identifiers_in_file(src_path: str) -> tuple[str, str]:
     """Creates a temporary renamed copy of the script before PyArmor runs."""
@@ -164,6 +175,7 @@ class FreeRenamerRestorer(ast.NodeTransformer):
             elif self._is_obfuscated(node.id):
                 node.id = self._get_clean_var(node.id)
         return node
+
 
 def restore_identifiers_in_source(source: str) -> tuple[str, dict[str, str]]:
     """Parses Python source, renames _0x... identifiers cleanly, and returns (code, symbol_map)."""
@@ -785,6 +797,7 @@ class ObfuscatorView(BaseToolView):
                 ),
             )
 
+
 # ==============================================================================
 # DEOBFUSCATOR VIEW
 # ==============================================================================
@@ -1276,6 +1289,7 @@ class DeobfuscatorView(BaseToolView):
                 ),
             )
 
+
 # ==============================================================================
 # LAUNCHER HOME SCREEN & MAIN APPLICATION CONTROLLER
 # ==============================================================================
@@ -1287,14 +1301,14 @@ class LauncherHomeView(tk.Frame):
         self._build_ui()
 
     def _build_ui(self):
-        # Top GitHub link + active runtime indicator
+        # Top GitHub link + version & active runtime indicator
         top_bar = tk.Frame(self, bg=Theme.BG_MAIN)
         top_bar.pack(fill="x")
 
         py_ver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
         tk.Label(
             top_bar,
-            text=f"Active Runtime: Python {py_ver}",
+            text=f"v{get_app_version()}  •  Active Runtime: Python {py_ver}",
             bg=Theme.BG_MAIN,
             fg=Theme.TEXT_MUTED,
             font=("Segoe UI", 9, "bold"),
@@ -1540,6 +1554,7 @@ def main():
     root = tk.Tk()
     app = PyFileObfuscatorToolkitApp(root)
     root.mainloop()
+
 
 if __name__ == "__main__":
     main()

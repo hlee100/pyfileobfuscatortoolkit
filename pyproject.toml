@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pyobfuscatortoolkit"
 version = "1.0.0"
-description = "A toolkit for Python file obfuscations using pyarmor and AST/1shot for deobfuscations"
+description = "A toolkit for Python file obfuscations using pyarmor and AST/1shot for deobfuscations."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -20,4 +20,4 @@ dependencies = [
 Homepage = "https://github.com/hlee100"
 
 [project.scripts]
-pyobfuscate = "pyobfuscatortoolkit:main"
+pyobfuscator = "pyobfuscatortoolkit:main"
