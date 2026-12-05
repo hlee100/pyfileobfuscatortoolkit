@@ -1429,6 +1429,16 @@ class LauncherHomeView(tk.Frame):
         )
         badge.pack(side="left", padx=(0, 18))
 
+        arrow_lbl = tk.Label(
+            inner,
+            text="→",
+            bg=Theme.BG_INPUT,
+            fg=Theme.TEXT_MUTED,
+            font=("Segoe UI", 16, "bold"),
+            cursor="hand2",
+        )
+        arrow_lbl.pack(side="right", padx=(10, 0))
+
         text_col = tk.Frame(inner, bg=Theme.BG_INPUT, cursor="hand2")
         text_col.pack(side="left", fill="x", expand=True)
 
